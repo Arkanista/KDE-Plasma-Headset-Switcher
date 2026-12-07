@@ -24,23 +24,23 @@ PlasmoidItem {
 
     toolTipMainText: audioController.activeHeadset
         ? audioController.activeHeadset.displayName
-        : "Przełącznik słuchawek USB"
+        : "USB Headset Switcher"
 
     toolTipSubText: {
         if (audioController.activeHeadset) {
             const h = audioController.activeHeadset;
             const outText = h.hasSink
-                ? (h.sinkMuted ? "wyciszone" : (h.sinkVolumePercent + "%"))
-                : "brak";
+                ? (h.sinkMuted ? "muted" : (h.sinkVolumePercent + "%"))
+                : "none";
             const micText = h.hasSource
-                ? (h.sourceMuted ? "wyciszony" : (h.sourceVolumePercent + "%"))
-                : "brak";
-            return "Słuchawki: " + outText + " • Mikrofon: " + micText;
+                ? (h.sourceMuted ? "muted" : (h.sourceVolumePercent + "%"))
+                : "none";
+            return "Headphones: " + outText + " • Microphone: " + micText;
         }
         if (audioController.isMismatched) {
-            return "Wyjście i mikrofon na różnych urządzeniach";
+            return "Output and microphone are set to different devices";
         }
-        return "Kliknij zestaw, aby przełączyć wyjście dźwięku i mikrofon";
+        return "Click a headset to switch both audio output and microphone";
     }
 
     AudioController {

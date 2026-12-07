@@ -1,24 +1,24 @@
-# Przełącznik słuchawek USB (`com.arkanis.headsetswitcher`)
+# USB Headset Switcher (`com.arkanis.headsetswitcher`)
 
-Element interfejsu dla pulpitu **KDE Plasma 6**, który pozwala jednym kliknięciem przełączyć jednocześnie **wyjście dźwięku (słuchawki)** oraz **wejście (mikrofon)** na wybrany zestaw słuchawkowy USB.
+A **KDE Plasma 6** desktop widget that lets you switch both **audio output (headphones)** and **input (microphone)** to a selected USB headset in a single click.
 
-## Funkcje
+## Features
 
-- Automatyczne wykrywanie zestawów słuchawkowych USB i parowanie ich wyjścia audio oraz mikrofonu (przez natywne API `org.kde.plasma.private.volume` / PipeWire).
-- Jedno kliknięcie ustawia zarówno domyślne wyjście audio, jak i domyślny mikrofon dla wybranego zestawu.
-- Przenoszenie aktywnych strumieni audio z urządzeń fizycznych na nowo wybrany zestaw (z automatycznym pominięciem urządzeń wirtualnych, takich jak EasyEffects).
-- Podgląd poziomu głośności i stanu wyciszenia oraz szybkie przyciski wyciszania słuchawek i mikrofonu.
-- Wykrywanie niespójności (gdy wyjście i mikrofon są ustawione na różne urządzenia).
-- Obsługa nawigacji klawiaturą (`Tab`, `Enter`, `Spacja`) oraz czytników ekranu.
-- Konfiguracja: filtrowanie urządzeń USB, ukrywanie wybranych urządzeń oraz ustawianie własnych nazw zestawów.
+- Automatic discovery of USB headsets with paired audio output and microphone (via the native `org.kde.plasma.private.volume` / PipeWire API).
+- One click sets both the default audio output and the default microphone to the selected headset.
+- Moves active audio streams from physical devices to the newly selected headset while preserving virtual devices such as EasyEffects.
+- Volume and mute status preview with quick mute toggle buttons for headphones and microphone.
+- Mismatch detection when output and microphone are set to different devices.
+- Keyboard navigation (`Tab`, `Enter`, `Space`) and screen reader accessibility support.
+- Configuration options: USB-only filtering, hiding devices, and custom display names.
 
-## Wymagania
+## Requirements
 
-- **KDE Plasma 6** (z narzędziem `kpackagetool6`)
-- **PipeWire** lub **PulseAudio** wraz z modułem audio Plasmy (`plasma-pa` / `org.kde.plasma.private.volume`)
+- **KDE Plasma 6** (with `kpackagetool6`)
+- **PipeWire** or **PulseAudio** with Plasma's audio module (`plasma-pa` / `org.kde.plasma.private.volume`)
 - `git`
 
-## Instalacja
+## Installation
 
 ```bash
 git clone https://github.com/Arkanista/plasma-headset-switcher.git
@@ -26,41 +26,41 @@ cd plasma-headset-switcher
 ./install.sh
 ```
 
-## Aktualizacja
+## Updating
 
 ```bash
 git pull
 ./install.sh
 ```
 
-> **Wskazówka:** jeśli element interfejsu jest już umieszczony na pulpicie lub panelu, po aktualizacji usuń go i dodaj ponownie albo przeładuj powłokę Plasmy (`systemctl --user restart plasma-plasmashell`), aby wczytać nową wersję z dysku.
+> **Tip:** If the widget is already placed on your desktop or panel, remove and re-add it after updating (or run `systemctl --user restart plasma-plasmashell`) so Plasma loads the updated files from disk.
 
-## Odinstalowanie
+## Uninstalling
 
 ```bash
 ./install.sh --uninstall
 ```
 
-## Dodanie na pulpit KDE Plasma
+## Adding to KDE Plasma Desktop
 
-1. Kliknij prawym przyciskiem myszy na pulpicie i wybierz **Dodaj lub zarządzaj elementami interfejsu…** (lub **Dodaj elementy interfejsu…**).
-2. Wyszukaj **Przełącznik słuchawek USB**.
-3. Przeciągnij element interfejsu na pulpit (możesz go również umieścić na panelu).
+1. Right-click on the desktop and select **Add or Manage Widgets…** (or **Add Widgets…**).
+2. Search for **USB Headset Switcher**.
+3. Drag the widget onto your desktop (you can also place it on a panel).
 
-## Konfiguracja
+## Configuration
 
-Kliknij prawym przyciskiem myszy na elemencie interfejsu i wybierz **Konfiguruj Przełącznik słuchawek USB…**, aby:
-- włączyć lub wyłączyć filtrowanie wyłącznie urządzeń USB,
-- włączyć lub wyłączyć wymóg posiadania zarówno słuchawek, jak i mikrofonu,
-- kontrolować przenoszenie aktywnych strumieni audio,
-- ukryć wybrane urządzenia lub nadać im własne nazwy.
+Right-click the widget and select **Configure USB Headset Switcher…** to:
+- enable or disable USB-only filtering,
+- require both headphones and microphone to be present,
+- toggle moving active audio streams on switch,
+- hide specific devices or assign custom display names.
 
-## Podgląd w osobnym oknie
+## Standalone Window Preview
 
 ```bash
 plasmawindowed com.arkanis.headsetswitcher
 ```
 
-## Licencja
+## License
 
-Projekt udostępniony na licencji [GPL-3.0-or-later](LICENSE).
+Licensed under [GPL-3.0-or-later](LICENSE).

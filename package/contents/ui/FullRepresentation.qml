@@ -50,7 +50,7 @@ Item {
             PlasmaExtras.Heading {
                 Layout.fillWidth: true
                 level: 4
-                text: "Zestaw słuchawkowy"
+                text: "Headset"
                 elide: Text.ElideRight
             }
 
@@ -75,10 +75,10 @@ Item {
                         ? Kirigami.Theme.neutralTextColor
                         : Kirigami.Theme.textColor
                     text: fullRoot.controller.isMismatched
-                        ? "Niespójne"
+                        ? "Mismatch"
                         : (fullRoot.onlyUsb
                             ? (fullRoot.headsetCount + " USB")
-                            : (fullRoot.headsetCount + " urz."))
+                            : (fullRoot.headsetCount + " dev."))
                 }
 
                 MouseArea {
@@ -91,8 +91,8 @@ Item {
                 PlasmaComponents3.ToolTip.visible: badgeHover.containsMouse
                 PlasmaComponents3.ToolTip.delay: Kirigami.Units.toolTipDelay
                 PlasmaComponents3.ToolTip.text: fullRoot.controller.isMismatched
-                    ? "Wyjście audio i mikrofon są obecnie ustawione na różne urządzenia."
-                    : "Liczba wykrytych zestawów."
+                    ? "Output and microphone are currently set to different devices."
+                    : "Number of detected headsets."
             }
         }
 
@@ -113,7 +113,7 @@ Item {
                     fill: parent
                     margins: Kirigami.Units.smallSpacing
                 }
-                text: "Wyjście i mikrofon używają różnych urządzeń — kliknij zestaw, aby je zsynchronizować."
+                text: "Output and microphone are using different devices — click a headset to synchronize them."
                 font.pointSize: Kirigami.Theme.smallFont.pointSize
                 color: Kirigami.Theme.neutralTextColor
                 wrapMode: Text.WordWrap
@@ -153,10 +153,10 @@ Item {
             Layout.fillHeight: true
             visible: fullRoot.headsetCount === 0
             iconName: "audio-headset"
-            text: fullRoot.onlyUsb ? "Brak wykrytych zestawów USB" : "Brak wykrytych urządzeń audio"
+            text: fullRoot.onlyUsb ? "No USB headsets detected" : "No audio devices detected"
             explanation: fullRoot.onlyUsb
-                ? "Podłącz zestaw słuchawkowy USB lub zmień filtry w ustawieniach elementu interfejsu."
-                : "Podłącz zestaw słuchawkowy lub zmień filtry w ustawieniach elementu interfejsu."
+                ? "Plug in a USB headset or adjust filters in the widget settings."
+                : "Connect an audio device or adjust filters in the widget settings."
         }
     }
 }

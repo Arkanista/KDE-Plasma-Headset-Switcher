@@ -46,22 +46,22 @@ Item {
         const parts = [];
         if (isPartiallyActive) {
             if (isSinkDefault && !isSourceDefault) {
-                parts.push("Tylko wyjście aktywne — kliknij, aby przełączyć też mikrofon");
+                parts.push("Output only active — click to switch microphone too");
             } else if (!isSinkDefault && isSourceDefault) {
-                parts.push("Tylko mikrofon aktywny — kliknij, aby przełączyć też dźwięk");
+                parts.push("Microphone only active — click to switch output too");
             }
             return parts.join(" • ");
         }
 
         if (hasSink) {
             parts.push(sinkMuted
-                ? "Słuchawki: wyciszone"
-                : ("Słuchawki: " + sinkVolumePercent + "%"));
+                ? "Headphones: muted"
+                : ("Headphones: " + sinkVolumePercent + "%"));
         }
         if (hasSource) {
             parts.push(sourceMuted
-                ? "Mikrofon: wyciszony"
-                : ("Mikrofon: " + sourceVolumePercent + "%"));
+                ? "Microphone: muted"
+                : ("Microphone: " + sourceVolumePercent + "%"));
         }
         return parts.join("  •  ");
     }
@@ -204,8 +204,8 @@ Item {
                 PlasmaComponents3.ToolTip.visible: hovered
                 PlasmaComponents3.ToolTip.delay: Kirigami.Units.toolTipDelay
                 PlasmaComponents3.ToolTip.text: rowRoot.sinkMuted
-                    ? "Odcisz słuchawki"
-                    : "Wycisz słuchawki"
+                    ? "Unmute headphones"
+                    : "Mute headphones"
             }
 
             PlasmaComponents3.ToolButton {
@@ -219,8 +219,8 @@ Item {
                 PlasmaComponents3.ToolTip.visible: hovered
                 PlasmaComponents3.ToolTip.delay: Kirigami.Units.toolTipDelay
                 PlasmaComponents3.ToolTip.text: rowRoot.sourceMuted
-                    ? "Odcisz mikrofon"
-                    : "Wycisz mikrofon"
+                    ? "Unmute microphone"
+                    : "Mute microphone"
             }
         }
     }

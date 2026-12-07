@@ -3,7 +3,7 @@ import org.kde.plasma.configuration
 
 ConfigModel {
     ConfigCategory {
-        name: "Ogólne"
+        name: "General"
         icon: "audio-headset"
         source: "ConfigGeneral.qml"
     }

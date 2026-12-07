@@ -74,45 +74,45 @@ KCM.SimpleKCM {
     Kirigami.FormLayout {
         QQC2.CheckBox {
             id: onlyUsbCheck
-            Kirigami.FormData.label: "Filtrowanie:"
-            text: "Tylko urządzenia USB"
+            Kirigami.FormData.label: "Filtering:"
+            text: "USB devices only"
         }
 
         QQC2.CheckBox {
             id: requireBothCheck
-            text: "Wymagaj zarówno słuchawek, jak i mikrofonu"
+            text: "Require both headphones and microphone"
         }
 
         QQC2.CheckBox {
             id: moveActiveStreamsCheck
-            Kirigami.FormData.label: "Przełączanie:"
-            text: "Przenoś aktywne strumienie na wybrany zestaw (z pominięciem EasyEffects/wirtualnych)"
+            Kirigami.FormData.label: "Switching:"
+            text: "Move active streams to the selected headset (excluding EasyEffects/virtual devices)"
         }
 
         QQC2.CheckBox {
             id: showVolumeInfoCheck
-            Kirigami.FormData.label: "Wygląd:"
-            text: "Pokazuj głośność i stan wyciszenia"
+            Kirigami.FormData.label: "Appearance:"
+            text: "Show volume and mute status"
         }
 
         QQC2.CheckBox {
             id: showMuteButtonsCheck
-            text: "Pokazuj przyciski szybkiego wyciszania"
+            text: "Show quick mute buttons"
         }
 
         Item {
             Kirigami.FormData.isSection: true
-            Kirigami.FormData.label: "Wykryte urządzenia (własne nazwy i ukrywanie)"
+            Kirigami.FormData.label: "Detected devices (custom names and visibility)"
         }
 
         QQC2.Label {
             visible: previewController.allPhysicalDevicesModel.count === 0
-            text: "Brak wykrytych fizycznych urządzeń audio."
+            text: "No physical audio devices detected."
             color: Kirigami.Theme.disabledTextColor
         }
 
         ColumnLayout {
-            Kirigami.FormData.label: "Urządzenia:"
+            Kirigami.FormData.label: "Devices:"
             Layout.fillWidth: true
             spacing: Kirigami.Units.smallSpacing
 
@@ -142,7 +142,7 @@ KCM.SimpleKCM {
 
                         QQC2.ToolTip.visible: hovered
                         QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-                        QQC2.ToolTip.text: "Pokaż to urządzenie w elemencie interfejsu"
+                        QQC2.ToolTip.text: "Show this device in the widget"
                     }
 
                     QQC2.TextField {
@@ -167,7 +167,7 @@ KCM.SimpleKCM {
                     }
 
                     QQC2.Label {
-                        text: deviceRow.isUsb ? "[USB]" : "[Inne]"
+                        text: deviceRow.isUsb ? "[USB]" : "[Other]"
                         color: Kirigami.Theme.disabledTextColor
                         font.pointSize: Kirigami.Theme.smallFont.pointSize
                     }

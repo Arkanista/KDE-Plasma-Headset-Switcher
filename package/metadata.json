@@ -9,13 +9,11 @@
         "BugReportUrl": "https://github.com/Arkanista/plasma-headset-switcher/issues",
         "Category": "Multimedia",
         "Description": "Quickly switch both audio output and microphone between USB headsets",
-        "Description[pl]": "Szybkie przełączanie wyjścia dźwięku i mikrofonu między zestawami słuchawkowymi USB",
         "EnabledByDefault": true,
         "Icon": "audio-headset",
         "Id": "com.arkanis.headsetswitcher",
         "License": "GPL-3.0+",
         "Name": "USB Headset Switcher",
-        "Name[pl]": "Przełącznik słuchawek USB",
         "Version": "1.0.0",
         "Website": "https://github.com/Arkanista/plasma-headset-switcher"
     },
