@@ -1,0 +1,55 @@
+import QtQuick
+import QtQuick.Layouts
+
+import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasmoid
+
+Item {
+    id: compactRoot
+
+    required property var controller
+    required property PlasmoidItem plasmoidItem
+
+    Layout.minimumWidth: Kirigami.Units.iconSizes.small
+    Layout.minimumHeight: Kirigami.Units.iconSizes.small
+    Layout.preferredWidth: Kirigami.Units.iconSizes.medium
+    Layout.preferredHeight: Kirigami.Units.iconSizes.medium
+
+    readonly property bool micMuted: !!(controller.activeHeadset && controller.activeHeadset.sourceMuted)
+
+    Kirigami.Icon {
+        anchors.fill: parent
+        source: "audio-headset"
+        active: compactMouse.containsMouse
+    }
+
+    Rectangle {
+        visible: compactRoot.micMuted
+        width: Math.max(8, Math.round(parent.width * 0.36))
+        height: width
+        radius: width / 2
+        anchors {
+            right: parent.right
+            bottom: parent.bottom
+        }
+        color: Kirigami.Theme.negativeTextColor
+        border.width: 1
+        border.color: Kirigami.Theme.backgroundColor
+    }
+
+    MouseArea {
+        id: compactMouse
+        anchors.fill: parent
+        hoverEnabled: true
+        acceptedButtons: Qt.LeftButton | Qt.MiddleButton
+        onClicked: function(mouse) {
+            if (mouse.button === Qt.MiddleButton) {
+                if (compactRoot.controller.activeHeadset && compactRoot.controller.activeHeadset.sourceName) {
+                    compactRoot.controller.toggleSourceMute(compactRoot.controller.activeHeadset.sourceName);
+                }
+            } else {
+                compactRoot.plasmoidItem.expanded = !compactRoot.plasmoidItem.expanded;
+            }
+        }
+    }
+}
