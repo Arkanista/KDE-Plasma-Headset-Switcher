@@ -2,6 +2,8 @@
 
 A **KDE Plasma 6** desktop widget that lets you switch both **audio output (headphones)** and **input (microphone)** to a selected USB headset in a single click.
 
+![USB Headset Switcher screenshot](assets/screenshot.png)
+
 ## Features
 
 - Automatic discovery of USB headsets with paired audio output and microphone (via the native `org.kde.plasma.private.volume` / PipeWire API).
@@ -33,7 +35,7 @@ git pull
 ./install.sh
 ```
 
-> **Tip:** If the widget is already placed on your desktop or panel, remove and re-add it after updating (or run `systemctl --user restart plasma-plasmashell`) so Plasma loads the updated files from disk.
+> **Tip:** If the widget is already loaded in your current Plasma session, restart Plasma Shell (`systemctl --user restart plasma-plasmashell`) after updating so Plasma reloads the updated QML files from disk.
 
 ## Uninstalling
 
