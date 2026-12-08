@@ -43,11 +43,11 @@ git pull
 ./install.sh --uninstall
 ```
 
-## Adding to KDE Plasma Desktop
+## Adding to KDE Plasma (Desktop, Panel, or System Tray)
 
-1. Right-click on the desktop and select **Add or Manage Widgets…** (or **Add Widgets…**).
-2. Search for **USB Headset Switcher**.
-3. Drag the widget onto your desktop (you can also place it on a panel).
+- **Desktop**: Right-click on the desktop and select **Add or Manage Widgets…** (or **Add Widgets…**), search for **USB Headset Switcher**, and drag it onto your desktop.
+- **System Tray**: Right-click the System Tray expander arrow → **Configure System Tray…** → **Entries**, find **USB Headset Switcher** (under *Hardware*), and set it to **Always shown** or **Shown when relevant**.
+- **Panel directly**: Right-click the panel and select **Add or Manage Widgets…**, then drag **USB Headset Switcher** onto the panel. Left-click opens the switcher popup; middle-click toggles microphone mute.
 
 ## Configuration
 

@@ -12,27 +12,28 @@ Item {
 
     Layout.minimumWidth: Kirigami.Units.iconSizes.small
     Layout.minimumHeight: Kirigami.Units.iconSizes.small
-    Layout.preferredWidth: Kirigami.Units.iconSizes.medium
-    Layout.preferredHeight: Kirigami.Units.iconSizes.medium
 
     readonly property bool micMuted: !!(controller.activeHeadset && controller.activeHeadset.sourceMuted)
+    readonly property bool showStatusDot: micMuted || controller.isMismatched
 
     Kirigami.Icon {
         anchors.fill: parent
-        source: "audio-headset"
+        source: Plasmoid.icon
         active: compactMouse.containsMouse
     }
 
     Rectangle {
-        visible: compactRoot.micMuted
-        width: Math.max(8, Math.round(parent.width * 0.36))
+        visible: compactRoot.showStatusDot
+        width: Math.max(8, Math.round(parent.width * 0.34))
         height: width
         radius: width / 2
         anchors {
             right: parent.right
             bottom: parent.bottom
         }
-        color: Kirigami.Theme.negativeTextColor
+        color: compactRoot.micMuted
+            ? Kirigami.Theme.negativeTextColor
+            : Kirigami.Theme.neutralTextColor
         border.width: 1
         border.color: Kirigami.Theme.backgroundColor
     }

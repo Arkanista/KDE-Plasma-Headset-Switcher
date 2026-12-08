@@ -3,6 +3,7 @@ import QtQuick.Layouts
 
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
+import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.plasma.plasmoid
 
@@ -14,17 +15,18 @@ Item {
     readonly property bool onlyUsb: Plasmoid.configuration.onlyUsb
     readonly property bool showVolumeInfo: Plasmoid.configuration.showVolumeInfo
     readonly property bool showMuteButtons: Plasmoid.configuration.showMuteButtons
+    readonly property bool showHeader: !(Plasmoid.containmentDisplayHints & PlasmaCore.Types.ContainmentDrawsPlasmoidHeading)
     readonly property int headsetCount: controller.headsetsModel.count
 
     Layout.minimumWidth: Kirigami.Units.gridUnit * 14
     Layout.minimumHeight: Kirigami.Units.gridUnit * 8
-    Layout.preferredWidth: Kirigami.Units.gridUnit * 20
+    Layout.preferredWidth: Kirigami.Units.gridUnit * 21
     Layout.preferredHeight: Math.max(
         Kirigami.Units.gridUnit * 11,
-        headerRow.implicitHeight
+        (headerRow.visible ? headerRow.implicitHeight + Kirigami.Units.smallSpacing * 1.5 : 0)
             + (mismatchBanner.visible ? mismatchBanner.implicitHeight + Kirigami.Units.smallSpacing * 1.5 : 0)
             + (headsetCount > 0 ? headsetListView.contentHeight : emptyPlaceholder.implicitHeight)
-            + Kirigami.Units.smallSpacing * 5.5
+            + Kirigami.Units.smallSpacing * 4
     )
 
     ColumnLayout {
@@ -38,6 +40,7 @@ Item {
         // Header
         RowLayout {
             id: headerRow
+            visible: fullRoot.showHeader
             Layout.fillWidth: true
             spacing: Kirigami.Units.smallSpacing
 
