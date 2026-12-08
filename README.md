@@ -1,4 +1,4 @@
-# USB Headset Switcher (`com.arkanis.headsetswitcher`)
+# KDE Plasma Headset Switcher (`com.arkanis.headsetswitcher`)
 
 A **KDE Plasma 6** widget for the desktop, panel (taskbar), and System Tray that lets you switch both **audio output (headphones)** and **input (microphone)** to a selected USB headset in a single click.
 
@@ -27,8 +27,8 @@ A **KDE Plasma 6** widget for the desktop, panel (taskbar), and System Tray that
 ## Installation
 
 ```bash
-git clone https://github.com/Arkanista/plasma-headset-switcher.git
-cd plasma-headset-switcher
+git clone https://github.com/Arkanista/KDE-Plasma-Headset-Switcher.git
+cd KDE-Plasma-Headset-Switcher
 ./install.sh
 ```
 

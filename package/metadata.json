@@ -6,7 +6,7 @@
                 "Name": "Arkanista"
             }
         ],
-        "BugReportUrl": "https://github.com/Arkanista/plasma-headset-switcher/issues",
+        "BugReportUrl": "https://github.com/Arkanista/KDE-Plasma-Headset-Switcher/issues",
         "Category": "Multimedia",
         "Description": "Quickly switch both audio output and microphone between USB headsets",
         "EnabledByDefault": true,
@@ -15,7 +15,7 @@
         "License": "GPL-3.0+",
         "Name": "USB Headset Switcher",
         "Version": "1.0.0",
-        "Website": "https://github.com/Arkanista/plasma-headset-switcher"
+        "Website": "https://github.com/Arkanista/KDE-Plasma-Headset-Switcher"
     },
     "X-Plasma-API-Minimum-Version": "6.0",
     "X-Plasma-NotificationArea": "true",
