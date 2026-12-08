@@ -26,6 +26,22 @@ A **KDE Plasma 6** widget for the desktop, panel (taskbar), and System Tray that
 
 ## Installation
 
+### Option 1: From GitHub Releases (`.plasmoid`)
+
+Download the latest `com.arkanis.headsetswitcher-*.plasmoid` file from the [Releases](https://github.com/Arkanista/KDE-Plasma-Headset-Switcher/releases) page and install it:
+
+```bash
+kpackagetool6 -t Plasma/Applet -i com.arkanis.headsetswitcher-*.plasmoid
+```
+
+To upgrade an existing installation from a downloaded `.plasmoid` package:
+
+```bash
+kpackagetool6 -t Plasma/Applet -u com.arkanis.headsetswitcher-*.plasmoid
+```
+
+### Option 2: From Source
+
 ```bash
 git clone https://github.com/Arkanista/KDE-Plasma-Headset-Switcher.git
 cd KDE-Plasma-Headset-Switcher
@@ -66,6 +82,12 @@ Right-click the widget and select **Configure USB Headset Switcher…** to:
 
 ```bash
 plasmawindowed com.arkanis.headsetswitcher
+```
+
+## Building a `.plasmoid` Package
+
+```bash
+./build-plasmoid.sh
 ```
 
 ## License
