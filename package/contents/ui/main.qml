@@ -15,17 +15,24 @@ PlasmoidItem {
         PlasmaCore.Types.LeftEdge,
     ].includes(Plasmoid.location)
 
+    readonly property bool inSystemTray: Boolean(
+        Plasmoid.containmentDisplayHints & PlasmaCore.Types.ContainmentDrawsPlasmoidHeading
+    )
+
     property bool trayStateReady: false
 
     Plasmoid.backgroundHints: PlasmaCore.Types.DefaultBackground | PlasmaCore.Types.ConfigurableBackground
     Plasmoid.icon: inPanel ? "audio-headset-symbolic" : "audio-headset"
     Plasmoid.status: {
-        if (!TrayState.showTrayIcon) {
-            return PlasmaCore.Types.HiddenStatus;
+        if (inSystemTray) {
+            if (!TrayState.showTrayIcon) {
+                return PlasmaCore.Types.HiddenStatus;
+            }
+            return audioController.headsetsModel.count > 0
+                ? PlasmaCore.Types.ActiveStatus
+                : PlasmaCore.Types.PassiveStatus;
         }
-        return audioController.headsetsModel.count > 0
-            ? PlasmaCore.Types.ActiveStatus
-            : PlasmaCore.Types.PassiveStatus;
+        return PlasmaCore.Types.ActiveStatus;
     }
 
     // Leaving preferredRepresentation null in panels/System Tray allows System Tray

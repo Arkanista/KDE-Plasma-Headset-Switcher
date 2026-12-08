@@ -17,17 +17,22 @@ Item {
     readonly property bool showMuteButtons: Plasmoid.configuration.showMuteButtons
     readonly property bool showHeader: !(Plasmoid.containmentDisplayHints & PlasmaCore.Types.ContainmentDrawsPlasmoidHeading)
     readonly property int headsetCount: controller.headsetsModel.count
+    readonly property real listHeight: headsetCount > 0
+        ? Math.min(headsetListView.contentHeight, Kirigami.Units.gridUnit * 24)
+        : Math.max(emptyPlaceholder.implicitHeight, Kirigami.Units.gridUnit * 6)
+    readonly property real contentPreferredHeight:
+        (headerRow.visible ? headerRow.implicitHeight + mainColumn.spacing : 0)
+        + (mismatchBanner.visible ? mismatchBanner.implicitHeight + mainColumn.spacing : 0)
+        + listHeight
+        + mainColumn.anchors.topMargin + mainColumn.anchors.bottomMargin
+
+    implicitWidth: Kirigami.Units.gridUnit * 21
+    implicitHeight: contentPreferredHeight
 
     Layout.minimumWidth: Kirigami.Units.gridUnit * 14
-    Layout.minimumHeight: Kirigami.Units.gridUnit * 8
+    Layout.minimumHeight: Math.min(contentPreferredHeight, Kirigami.Units.gridUnit * 6)
     Layout.preferredWidth: Kirigami.Units.gridUnit * 21
-    Layout.preferredHeight: Math.max(
-        Kirigami.Units.gridUnit * 11,
-        (headerRow.visible ? headerRow.implicitHeight + Kirigami.Units.smallSpacing * 1.5 : 0)
-            + (mismatchBanner.visible ? mismatchBanner.implicitHeight + Kirigami.Units.smallSpacing * 1.5 : 0)
-            + (headsetCount > 0 ? headsetListView.contentHeight : emptyPlaceholder.implicitHeight)
-            + Kirigami.Units.smallSpacing * 4
-    )
+    Layout.preferredHeight: contentPreferredHeight
 
     ColumnLayout {
         id: mainColumn
