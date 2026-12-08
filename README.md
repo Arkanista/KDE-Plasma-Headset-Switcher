@@ -55,6 +55,7 @@ Right-click the widget and select **Configure USB Headset Switcher…** to:
 - enable or disable USB-only filtering,
 - require both headphones and microphone to be present,
 - toggle moving active audio streams on switch,
+- show or hide the System Tray icon,
 - hide specific devices or assign custom display names.
 
 ## Standalone Window Preview

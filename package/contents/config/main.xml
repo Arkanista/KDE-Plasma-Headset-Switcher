@@ -21,6 +21,9 @@
     <entry name="showMuteButtons" type="Bool">
       <default>true</default>
     </entry>
+    <entry name="showTrayIcon" type="Bool">
+      <default>true</default>
+    </entry>
     <entry name="customNames" type="String">
       <default>{}</default>
     </entry>

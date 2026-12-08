@@ -13,6 +13,7 @@ KCM.SimpleKCM {
     property alias cfg_moveActiveStreams: moveActiveStreamsCheck.checked
     property alias cfg_showVolumeInfo: showVolumeInfoCheck.checked
     property alias cfg_showMuteButtons: showMuteButtonsCheck.checked
+    property alias cfg_showTrayIcon: showTrayIconCheck.checked
     property string cfg_customNames: "{}"
     property string cfg_hiddenDevices: "[]"
 
@@ -21,6 +22,7 @@ KCM.SimpleKCM {
     property bool cfg_moveActiveStreamsDefault
     property bool cfg_showVolumeInfoDefault
     property bool cfg_showMuteButtonsDefault
+    property bool cfg_showTrayIconDefault
     property string cfg_customNamesDefault: "{}"
     property string cfg_hiddenDevicesDefault: "[]"
 
@@ -98,6 +100,11 @@ KCM.SimpleKCM {
         QQC2.CheckBox {
             id: showMuteButtonsCheck
             text: "Show quick mute buttons"
+        }
+
+        QQC2.CheckBox {
+            id: showTrayIconCheck
+            text: "Show icon in System Tray"
         }
 
         Item {

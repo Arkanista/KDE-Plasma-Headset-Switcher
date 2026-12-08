@@ -3,6 +3,8 @@ import QtQuick
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 
+import "."
+
 PlasmoidItem {
     id: root
 
@@ -13,16 +15,22 @@ PlasmoidItem {
         PlasmaCore.Types.LeftEdge,
     ].includes(Plasmoid.location)
 
+    property bool trayStateReady: false
+
     Plasmoid.backgroundHints: PlasmaCore.Types.DefaultBackground | PlasmaCore.Types.ConfigurableBackground
     Plasmoid.icon: inPanel ? "audio-headset-symbolic" : "audio-headset"
-    Plasmoid.status: audioController.headsetsModel.count > 0
-        ? PlasmaCore.Types.ActiveStatus
-        : PlasmaCore.Types.PassiveStatus
+    Plasmoid.status: {
+        if (!TrayState.showTrayIcon) {
+            return PlasmaCore.Types.HiddenStatus;
+        }
+        return audioController.headsetsModel.count > 0
+            ? PlasmaCore.Types.ActiveStatus
+            : PlasmaCore.Types.PassiveStatus;
+    }
 
-    preferredRepresentation: (Plasmoid.formFactor === PlasmaCore.Types.Horizontal
-        || Plasmoid.formFactor === PlasmaCore.Types.Vertical)
-        ? compactRepresentation
-        : fullRepresentation
+    // Leaving preferredRepresentation null in panels/System Tray allows System Tray
+    // left-click to activate and expand the popup, while desktop keeps full view.
+    preferredRepresentation: inPanel ? null : fullRepresentation
 
     compactRepresentation: CompactRepresentation {
         controller: audioController
@@ -52,6 +60,31 @@ PlasmoidItem {
             return "Output and microphone are set to different devices";
         }
         return "Click a headset to switch both audio output and microphone";
+    }
+
+    Component.onCompleted: {
+        if (Plasmoid.configuration.showTrayIcon !== TrayState.showTrayIcon) {
+            Plasmoid.configuration.showTrayIcon = TrayState.showTrayIcon;
+        }
+        trayStateReady = true;
+    }
+
+    Connections {
+        target: Plasmoid.configuration
+        function onShowTrayIconChanged() {
+            if (root.trayStateReady) {
+                TrayState.setShowTrayIcon(Plasmoid.configuration.showTrayIcon);
+            }
+        }
+    }
+
+    Connections {
+        target: TrayState
+        function onShowTrayIconChanged() {
+            if (Plasmoid.configuration.showTrayIcon !== TrayState.showTrayIcon) {
+                Plasmoid.configuration.showTrayIcon = TrayState.showTrayIcon;
+            }
+        }
     }
 
     AudioController {

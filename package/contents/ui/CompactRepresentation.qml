@@ -43,13 +43,22 @@ Item {
         anchors.fill: parent
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton | Qt.MiddleButton
+
+        property bool wasExpanded: false
+
+        onPressed: function(mouse) {
+            if (mouse.button === Qt.LeftButton) {
+                wasExpanded = compactRoot.plasmoidItem.expanded;
+            }
+        }
+
         onClicked: function(mouse) {
             if (mouse.button === Qt.MiddleButton) {
                 if (compactRoot.controller.activeHeadset && compactRoot.controller.activeHeadset.sourceName) {
                     compactRoot.controller.toggleSourceMute(compactRoot.controller.activeHeadset.sourceName);
                 }
             } else {
-                compactRoot.plasmoidItem.expanded = !compactRoot.plasmoidItem.expanded;
+                compactRoot.plasmoidItem.expanded = !wasExpanded;
             }
         }
     }

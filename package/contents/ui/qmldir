@@ -1,0 +1,6 @@
+singleton TrayState 1.0 TrayState.qml
+AudioController 1.0 AudioController.qml
+CompactRepresentation 1.0 CompactRepresentation.qml
+ConfigGeneral 1.0 ConfigGeneral.qml
+FullRepresentation 1.0 FullRepresentation.qml
+HeadsetRow 1.0 HeadsetRow.qml
