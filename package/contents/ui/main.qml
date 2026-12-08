@@ -99,6 +99,7 @@ PlasmoidItem {
         onlyUsb: Plasmoid.configuration.onlyUsb
         requireBoth: Plasmoid.configuration.requireBoth
         moveActiveStreams: Plasmoid.configuration.moveActiveStreams
+        wakeMicOnSwitch: Plasmoid.configuration.wakeMicOnSwitch
         customNamesJson: Plasmoid.configuration.customNames
         hiddenDevicesJson: Plasmoid.configuration.hiddenDevices
     }

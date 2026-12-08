@@ -15,6 +15,9 @@
     <entry name="moveActiveStreams" type="Bool">
       <default>true</default>
     </entry>
+    <entry name="wakeMicOnSwitch" type="Bool">
+      <default>true</default>
+    </entry>
     <entry name="showVolumeInfo" type="Bool">
       <default>true</default>
     </entry>

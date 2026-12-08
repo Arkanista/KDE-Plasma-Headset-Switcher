@@ -11,6 +11,7 @@ KCM.SimpleKCM {
     property alias cfg_onlyUsb: onlyUsbCheck.checked
     property alias cfg_requireBoth: requireBothCheck.checked
     property alias cfg_moveActiveStreams: moveActiveStreamsCheck.checked
+    property alias cfg_wakeMicOnSwitch: wakeMicOnSwitchCheck.checked
     property alias cfg_showVolumeInfo: showVolumeInfoCheck.checked
     property alias cfg_showMuteButtons: showMuteButtonsCheck.checked
     property alias cfg_showTrayIcon: showTrayIconCheck.checked
@@ -20,6 +21,7 @@ KCM.SimpleKCM {
     property bool cfg_onlyUsbDefault
     property bool cfg_requireBothDefault
     property bool cfg_moveActiveStreamsDefault
+    property bool cfg_wakeMicOnSwitchDefault
     property bool cfg_showVolumeInfoDefault
     property bool cfg_showMuteButtonsDefault
     property bool cfg_showTrayIconDefault
@@ -89,6 +91,11 @@ KCM.SimpleKCM {
             id: moveActiveStreamsCheck
             Kirigami.FormData.label: "Switching:"
             text: "Move active streams to the selected headset (excluding EasyEffects/virtual devices)"
+        }
+
+        QQC2.CheckBox {
+            id: wakeMicOnSwitchCheck
+            text: "Wake microphone hardware on switch (fixes silent USB mics after sleep)"
         }
 
         QQC2.CheckBox {

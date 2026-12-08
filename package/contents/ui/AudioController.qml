@@ -10,8 +10,14 @@ Item {
     property bool onlyUsb: true
     property bool requireBoth: true
     property bool moveActiveStreams: true
+    property bool wakeMicOnSwitch: true
     property string customNamesJson: "{}"
     property string hiddenDevicesJson: "[]"
+
+    // State for restoring the temporary hardware microphone wake-up nudge
+    property string pendingWakeSourceName: ""
+    property real pendingWakeOriginalVolume: 0
+    property bool wakeNeedsRestore: false
 
     // Exposed reactive models and state (primitive values only — no raw C++ pointers)
     readonly property alias headsetsModel: headsetsListModel
@@ -41,6 +47,54 @@ Item {
         repeat: false
         onTriggered: controller.rebuild()
     }
+
+    // Nudge the hardware capture mixer after switching so USB headsets waking from
+    // sleep send a real USB volume packet, then immediately restore original volume.
+    Timer {
+        id: wakePhase1Timer
+        interval: 150
+        repeat: false
+        onTriggered: {
+            const sourceName = controller.pendingWakeSourceName;
+            if (!controller.wakeMicOnSwitch || !sourceName) {
+                controller.pendingWakeSourceName = "";
+                return;
+            }
+            const src = controller.findSourceByName(sourceName);
+            if (!src || src.muted || !src.volumeWritable) {
+                controller.pendingWakeSourceName = "";
+                return;
+            }
+            const origVol = src.volume;
+            const base = src.baseVolume > 0 ? src.baseVolume : 65536;
+            const step = Math.max(1000, Math.round(base * 0.05));
+            let nudgedVol = origVol;
+            if (origVol >= base) {
+                nudgedVol = Math.round(base * 0.95);
+            } else if (origVol > step) {
+                nudgedVol = origVol - step;
+            } else {
+                nudgedVol = origVol + step;
+            }
+            if (nudgedVol === origVol) {
+                controller.pendingWakeSourceName = "";
+                return;
+            }
+            controller.pendingWakeOriginalVolume = origVol;
+            controller.wakeNeedsRestore = true;
+            src.volume = nudgedVol;
+            wakeRestoreTimer.restart();
+        }
+    }
+
+    Timer {
+        id: wakeRestoreTimer
+        interval: 120
+        repeat: false
+        onTriggered: controller.restorePendingWake()
+    }
+
+    Component.onDestruction: restorePendingWake()
 
     Connections {
         target: cardModel
@@ -521,7 +575,40 @@ Item {
             }
         }
 
+        if (wakeMicOnSwitch && targetSource && !targetSource.muted && targetSource.volumeWritable) {
+            scheduleMicWake(sourceName);
+        } else {
+            restorePendingWake();
+        }
+
         rebuildTimer.restart();
+    }
+
+    function restorePendingWake() {
+        wakePhase1Timer.stop();
+        wakeRestoreTimer.stop();
+        const sourceName = pendingWakeSourceName;
+        const origVol = pendingWakeOriginalVolume;
+        const needsRestore = wakeNeedsRestore;
+        pendingWakeSourceName = "";
+        wakeNeedsRestore = false;
+
+        if (needsRestore && sourceName) {
+            const src = findSourceByName(sourceName);
+            if (src && src.volumeWritable) {
+                src.volume = origVol;
+            }
+            rebuildTimer.restart();
+        }
+    }
+
+    function scheduleMicWake(sourceName) {
+        restorePendingWake();
+        if (!wakeMicOnSwitch || !sourceName) {
+            return;
+        }
+        pendingWakeSourceName = sourceName;
+        wakePhase1Timer.restart();
     }
 
     function toggleSinkMute(sinkName) {
