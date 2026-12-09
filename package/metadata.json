@@ -14,7 +14,7 @@
         "Id": "com.arkanis.headsetswitcher",
         "License": "GPL-3.0+",
         "Name": "USB Headset Switcher",
-        "Version": "1.0.0",
+        "Version": "1.0.1",
         "Website": "https://github.com/Arkanista/KDE-Plasma-Headset-Switcher"
     },
     "X-Plasma-API-Minimum-Version": "6.0",

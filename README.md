@@ -55,7 +55,7 @@ git pull
 ./install.sh
 ```
 
-> **Tip:** If the widget is already loaded in your current Plasma session, restart Plasma Shell (`systemctl --user restart plasma-plasmashell`) after updating so Plasma reloads the updated QML files from disk.
+> **Tip:** If the widget is already loaded in your current Plasma session, restart Plasma Shell after updating so Plasma reloads the updated QML files and config schema from disk (`systemctl --user restart plasma-plasmashell`, or `plasmashell --replace >/dev/null 2>&1 & disown` if `plasmashell` runs outside systemd).
 
 ## Uninstalling
 
